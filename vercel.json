@@ -1,0 +1,109 @@
+{
+  "rewrites": [
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=index"
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=pages"
+    },
+    {
+      "source": "/product-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=products"
+    },
+    {
+      "source": "/blog-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=blogs"
+    },
+    {
+      "source": "/job-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=jobs"
+    },
+    {
+      "source": "/api/sitemap",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap"
+    },
+    {
+      "source": "/dynamic-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=index"
+    },
+    {
+      "source": "/dynamic-products-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=products"
+    },
+    {
+      "source": "/dynamic-blogs-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=blogs"
+    },
+    {
+      "source": "/dynamic-jobs-sitemap.xml",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/generate-sitemap?type=jobs"
+    },
+    {
+      "source": "/products/:slug",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/ssr-renderer?path=/products/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|applebot).*"
+        }
+      ]
+    },
+    {
+      "source": "/blogs/:slug",
+      "destination": "https://tqhwoizjlvjdiuemirsy.supabase.co/functions/v1/ssr-renderer?path=/blogs/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|applebot).*"
+        }
+      ]
+    },
+    { "source": "/((?!.*\\.xml$)(?!robots\\.txt$)(?!api/.*).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/(.*)-sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "text/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/dynamic-sitemap.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/sitemap-stylesheet.xsl",
+      "headers": [
+        { "key": "Content-Type", "value": "text/xsl; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    }
+  ]
+}
+
